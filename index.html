@@ -109,5 +109,19 @@
 <noscript><p style="text-align:center;padding:20px;font-family:sans-serif">Activa JavaScript para jugar el reto 🙏</p></noscript>
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
+
+<!-- ===== BOTÓN VOLVER A INICIO (Vende y Afilia) ===== -->
+<a class="hgw-back" href="https://vende-y-afilia.vercel.app/">🏠 VOLVER A INICIO</a>
+<style>
+.hgw-back{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;white-space:nowrap;text-decoration:none;
+  font:800 .9rem/1 'Baloo 2','Nunito',system-ui,sans-serif;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(135deg,#00c04b,#006837);box-shadow:0 4px 0 #004d27,0 10px 24px -6px rgba(0,104,55,.6);
+  transition:transform .25s,box-shadow .25s}
+.hgw-back:hover{transform:translateX(-50%) translateY(-3px)}
+.hgw-back:active{transform:translateX(-50%) translateY(2px);box-shadow:none}
+/* Espacio extra abajo para que el botón flotante no tape la tarjeta */
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+</style>
 </body>
 </html>
