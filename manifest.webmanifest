@@ -1,0 +1,12 @@
+{
+  "name": "Reto: el valor de tu hora",
+  "short_name": "Reto HGW",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6fbf3",
+  "theme_color": "#006837",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

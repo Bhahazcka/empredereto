@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#006837">
+<title>Descubre cuánto vale tu hora de trabajo hoy | HGW Bolivia</title>
+<meta name="description" content="Acepta el reto y descubre en un minuto cuánto vale realmente tu hora de trabajo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Descubre cuánto vale tu hora de trabajo hoy">
+<meta property="og:description" content="¿Aceptas el reto? Calcula el valor real de tu hora de trabajo en un minuto.">
+<meta property="og:locale" content="es_BO">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="fondo" aria-hidden="true">
+  <span>💰</span><span>🌿</span><span>⏰</span><span>💚</span><span>🚀</span><span>⭐</span>
+</div>
+
+<button class="sonido" id="btnSonido" type="button" aria-label="Activar o desactivar sonido" title="Sonido">🔊</button>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<main class="app">
+  <div class="marca"><i>🌿</i> HGW BOLIVIA</div>
+
+  <section class="card">
+    <div class="progreso" aria-hidden="true"><b class="on"></b><b></b><b></b></div>
+
+    <div class="guia">
+      <div class="avatar" id="avatar" aria-hidden="true">🧑‍💼</div>
+      <div class="burbuja" id="burbuja" aria-live="polite">¡Hola! Te voy a mostrar algo que casi nadie calcula 👀</div>
+    </div>
+
+    <!-- PASO 1: título + reto -->
+    <div id="paso1" class="paso activo">
+      <h1>Descubre cuánto vale tu hora de trabajo hoy</h1>
+      <p class="sub">Solo te tomará un minuto y el resultado puede sorprenderte.</p>
+      <div class="reto">🔥 ¿ACEPTAS EL RETO? 🔥</div>
+      <button class="btn" type="button" data-ir="2">✅ SÍ, ACEPTO EL RETO</button>
+      <button class="btn sec" type="button" data-ir="rechazo">🙈 NO, NO ACEPTO EL RETO</button>
+    </div>
+
+    <!-- RECHAZO -->
+    <div id="pasorechazo" class="paso">
+      <h2>¡Entendido! 🤝</h2>
+      <p class="sub">De acuerdo, inténtalo cuando gustes. Será un gusto ayudarte a cambiar tu vida y la de tus seres queridos. 💚</p>
+      <button class="btn" type="button" data-ir="1">🔄 VOLVER AL INICIO</button>
+    </div>
+
+    <!-- PASO 2: datos -->
+    <div id="paso2" class="paso">
+      <h2>Cuéntame sobre tus ingresos 💵</h2>
+      <p class="sub">Tus datos se quedan en tu dispositivo, no se guardan en ningún lado.</p>
+
+      <div class="campo" id="campoMonto">
+        <label for="monto">¿Cuánto ganas en total? (Bs)</label>
+        <div class="caja"><span class="ico">💰</span>
+          <input type="number" id="monto" inputmode="decimal" min="0" step="any" placeholder="Ej: 3000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="periodo">¿Cada cuánto lo recibes?</label>
+        <div class="caja"><span class="ico">📅</span>
+          <select id="periodo">
+            <option value="22">Mensual</option>
+            <option value="5">Semanal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo" id="campoHoras">
+        <label for="horas">¿Cuántas horas trabajas al día?</label>
+        <div class="caja"><span class="ico">⏰</span>
+          <input type="number" id="horas" inputmode="decimal" min="0" max="24" step="any" placeholder="Ej: 8" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="msg-error" id="error" role="alert"></div>
+      <button class="btn" type="button" id="btnCalcular">🧮 CALCULAR MI VALOR</button>
+    </div>
+
+    <!-- PASO 3: resultado -->
+    <div id="paso3" class="paso">
+      <h2 id="tituloRes">¡Resultado listo! 🎉</h2>
+      <div class="resultado">
+        <small>Tu hora de trabajo hoy vale:</small>
+        <span class="precio" id="precio"><em>Bs</em>0.00</span>
+        <div class="medidor">
+          <div class="barra"><div class="relleno" id="relleno"></div></div>
+          <div class="escala"><span>Bs 0</span><span id="textoMeta">Meta: Bs 100 🎯</span></div>
+        </div>
+      </div>
+      <p class="pregunta" id="textoRes">¿Quieres ganar Bs 100 por hora?</p>
+      <a class="btn wa" id="btnSolucion" href="https://wa.link/u45t2s" target="_blank" rel="noopener noreferrer">💬 VER UNA SOLUCIÓN</a>
+      <button class="btn sec" type="button" id="btnRepetir">🔁 Calcular de nuevo</button>
+    </div>
+
+    <p class="pie">Cálculo referencial: ingreso ÷ (días trabajados × horas por día). Mensual = 22 días, semanal = 5 días.</p>
+  </section>
+</main>
+
+<noscript><p style="text-align:center;padding:20px;font-family:sans-serif">Activa JavaScript para jugar el reto 🙏</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
